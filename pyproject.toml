@@ -1,3 +1,61 @@
 [build-system]
 requires = ["pbr>=6.0.0", "setuptools>=64"]
 build-backend = "pbr.build"
+
+[project]
+name = "python-swiftclient"
+description = "OpenStack Object Storage API Client Library"
+authors = [
+    {name = "OpenStack", email = "openstack-discuss@lists.openstack.org"},
+]
+readme = {file = "README.rst", content-type = "text/x-rst"}
+license = "Apache-2.0"
+dynamic = ["version", "dependencies"]
+requires-python = ">=3.7"
+classifiers = [
+  "Environment :: Console",
+  "Environment :: OpenStack",
+  "Intended Audience :: Information Technology",
+  "Intended Audience :: System Administrators",
+  "Operating System :: POSIX :: Linux",
+  "Operating System :: Microsoft :: Windows",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.7",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: Implementation :: CPython",
+]
+
+[project.urls]
+Homepage = "https://docs.openstack.org/python-swiftclient/latest/"
+"Bug Tracker" = "https://bugs.launchpad.net/python-swiftclient"
+"Documentation" = "https://docs.openstack.org/python-swiftclient/latest/"
+"Release Notes" = "https://opendev.org/openstack/python-swiftclient/src/branch/master/ChangeLog"
+"Source Code" = "https://opendev.org/openstack/python-swiftclient"
+
+[tool.setuptools.packages.find]
+include = ["swiftclient*"]
+
+[tool.setuptools.data-files]
+"share/man/man1" = [
+    "doc/manpages/swift.1"
+]
+
+[project.optional-dependencies]
+keystone = [
+    "python-keystoneclient>=0.7.0",  # Apache-2.0
+]
+
+[project.scripts]
+swift = "swiftclient.shell:main"
+
+[project.entry-points."keystoneauth1.plugin"]
+v1password = "swiftclient.authv1:PasswordLoader"
